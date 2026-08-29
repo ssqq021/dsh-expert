@@ -1,0 +1,28 @@
+# The dsh-expert-bundle patch: the expert capability as one installable layer.
+#
+# This bundle targets a dsh base that does NOT already ship the expert rows
+# (rc.8 and earlier): `dsh plugin --profile <name> add @deepseek-ai/dsh-expert-bundle`
+# installs the host expert service and the browser seat in one step. A base
+# that already mounts `expert` (the rc.9 host plane) needs none of this; do not
+# install the bundle over it, because the `expert` settings namespace registers
+# once per process and a second `expert` row would fail loud.
+#
+# The model-facing `expert`/`expert_team`/`manage_experts` tool row is NOT here:
+# tool rows belong to the agent preset plane, and the shipped presets carry
+# `tool-expert` themselves. Install the bundle, then copy the `tool-expert` row
+# from a shipped preset into your agent preset (see the package README).
+
+- insert:
+    # The expert service: the model-invocable subset of the skill catalog
+    # presented as summonable personas. Host-mounted so the `expert` settings
+    # namespace registers once process-wide (duplicate registration fails
+    # loud) and one instance serves every session; consumers pass the session
+    # scope in lookup options. The model-facing tool row lives in agent
+    # presets (`tool-expert`), which injects this instance.
+    - id: expert
+      name: '@deepseek-ai/dsh-expert'
+
+    # The composer expert seat: the browser picker (search, division groups,
+    # enable/disable) over expert.list/select and the expert settings namespace.
+    - id: ui-expert
+      name: '@deepseek-ai/dsh-client-ui-expert'

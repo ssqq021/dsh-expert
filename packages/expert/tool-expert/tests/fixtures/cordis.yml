@@ -1,0 +1,60 @@
+# Test-only composition: the expert capability on the real Loader/app path.
+# The scripted model summons the `security-review` expert (the summon tool
+# appends the durable `expert/selected` event), then delegates one team turn
+# through the in-process spawn provider; the driving e2e asserts the durable
+# event, the scripted adapter's captured request dump (the adoption message is
+# a deterministic step-time derivation of that event, not a logged record),
+# and the child session's own persisted transcript.
+- id: settings
+  name: '@deepseek-ai/dsh-settings-file'
+  config:
+    watch: false
+
+- id: mock-llm
+  name: './mock-expert-llm.ts'
+
+- id: subagent
+  name: '@deepseek-ai/dsh-subagent'
+
+- id: subagent-spawn
+  name: '@deepseek-ai/dsh-subagent-spawn-in-process'
+
+# The expert SERVICE is host-plane (it registers the `expert` settings
+# namespace once, and consumers pass the session scope in lookup options), so
+# it sits at the composition root; the tool row injects it flat, the same
+# stance as tool-skill.
+- id: expert
+  name: '@deepseek-ai/dsh-expert'
+
+# The package under test is not resolvable by its own bare name from
+# inside its own tests directory, so the row mounts its source directly
+# (tsx in src mode, Node type-stripping in lib mode).
+- id: tool-expert
+  name: '../../src/index.ts'
+  config:
+    provider: spawn
+
+- id: agent-spine
+  name: '@deepseek-ai/dsh-agent-spine-demo'
+  config:
+    agents:
+      - id: main
+        provider: mock
+        model: mock-expert
+        cwd: !!js process.cwd()
+    persona: 'Test expert summon and team composition.'
+    workspaceContext: false
+    skills:
+      filesystem:
+        agentsHome: './.agents-home'
+        customSkillDirs:
+          - !!js "process.getBuiltinModule('node:url').fileURLToPath(new URL('skills/', baseUrl))"
+
+- id: persistence
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: './.sessions'
+    compression: 'none'
+
+- id: checkpoint-policy
+  name: '@deepseek-ai/dsh-session-checkpoint-policy'
