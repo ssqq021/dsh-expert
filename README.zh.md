@@ -27,6 +27,18 @@
 - [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) 仓库副本（`dsh` agent harness）、Node `^22.19 || >=24`、`pnpm`。
 - 四个专家包**尚未发布到 npm**（目标是即将到来的 dsh `rc.8+` 版本），所以目前走源码安装——见下文。
 
+## 截图
+
+作曲家"+"按钮旁的「专家」座位，以及在会话上打开的专家选择器——「逆向安全团」团队卡片（2 位成员）与「通用」组并列：
+
+![作曲家中的专家座位](docs/screenshots/seat.png)
+![带团队卡片与通用专家的专家选择器](docs/screenshots/picker.png)
+
+采纳专家后，座位显示当前专家；设置页「专家」标签以团队优先卡片管理已推广的名单（改名 / 移除）：
+
+![已激活专家的座位](docs/screenshots/seat-active.png)
+![设置页专家标签](docs/screenshots/settings.png)
+
 ## 安装
 
 ### 方式 A —— 装入你的 deepseek-harness 工作区（当前推荐）

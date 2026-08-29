@@ -27,6 +27,18 @@ Highlights:
 - A checkout of [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) (the `dsh` agent harness), Node `^22.19 || >=24`, and `pnpm`.
 - The four expert packages are **not yet published to npm** (they target the upcoming dsh `rc.8+` release), so installation is source-based today — see below.
 
+## Screenshots
+
+The 专家 seat beside the composer's "+" button, and the picker opened over a session — the 逆向安全团 team card (2 members) next to the 通用 group:
+
+![Expert seat in the composer](docs/screenshots/seat.png)
+![Expert picker with a team card and a general expert](docs/screenshots/picker.png)
+
+After adopting an expert, the seat shows the active expert; the Settings 专家 tab manages the promoted roster (rename / remove) as team-first cards:
+
+![Seat with an active expert](docs/screenshots/seat-active.png)
+![Settings experts tab](docs/screenshots/settings.png)
+
 ## Installation
 
 ### Option A — install into your deepseek-harness workspace (current, recommended)
