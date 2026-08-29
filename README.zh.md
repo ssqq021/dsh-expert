@@ -12,7 +12,7 @@
 |---|---|
 | `@deepseek-ai/dsh-expert` | 专家服务：名单投影、persona 框架、激活状态派生、`expert/selected` 会话事件 |
 | `@deepseek-ai/dsh-tool-expert` | 面向模型的工具（`expert`、`expert_team`、`manage_experts`）与前置步骤采纳注入 |
-| `@deepseek-ai/dsh-client-ui-expert` | 浏览器专家座位：作曲家选择器 + 设置页「专家」标签 |
+| `@deepseek-ai/dsh-client-ui-expert` | 浏览器专家座位：专家选择器 + 设置页「专家」标签 |
 | `@deepseek-ai/dsh-expert-bundle` | 可安装的 Profile bundle：在没有这些能力的 base 之上挂起服务与浏览器座位 |
 
 功能亮点：
