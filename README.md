@@ -105,6 +105,10 @@ An expert is a projection of the session skill catalog (`isModelInvocable` only,
 - Team cards show the roster division however large it is, while `expert_team` executes at most 8 members — an oversized team fails when the model calls the tool.
 - Detailed per-package notes live in each package's README.
 
+## Bonus: dsh-auto-continue
+
+A tiny deployable plugin ([auto-continue/](auto-continue/)) that automatically sends 继续 when a turn ends truncated at the output-token limit — mount it on any dsh deployment via one `cordis.yml` row.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

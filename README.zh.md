@@ -105,6 +105,10 @@ dsh plugin --profile <名字> add @deepseek-ai/dsh-expert-bundle
 - 团队卡片按名单 division 渲染，无论多大；而 `expert_team` 最多执行 8 人——召唤超限团队会在模型调用工具时失败。
 - 各包的详细说明见各自 README。
 
+## 附赠：dsh-auto-continue
+
+一个极小的可部署插件（[auto-continue/](auto-continue/)）：回合因输出 token 上限被截断时自动发送「继续」——在任何 dsh 部署上加一行 `cordis.yml` 即可挂载。
+
 ## 许可证
 
 MIT——见 [LICENSE](LICENSE)。
